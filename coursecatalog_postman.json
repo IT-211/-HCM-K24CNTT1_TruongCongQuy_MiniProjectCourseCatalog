@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "CourseCatalogAPI",
+    "_postman_id": "12345-abc",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Courses",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/courses?page=0&size=5&sort=price,desc"
+        }
+      }
+    },
+    {
+      "name": "GET Course By Id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1"
+        }
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"name\":\"Spring Boot\",\n\"description\":\"REST API\",\n\"price\":299\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses"
+        }
+      }
+    },
+    {
+      "name": "Update Price PATCH",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"price\":249\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1"
+        }
+      }
+    },
+    {
+      "name": "Upload Image",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1/upload"
+        }
+      }
+    }
+  ]
+}
